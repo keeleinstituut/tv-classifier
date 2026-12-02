@@ -9,7 +9,8 @@ ENV APP_ROOT /app
 ENV WEB_ROOT /var/www/html
 ENV ENTRYPOINT /entrypoint.sh
 
-RUN apk add --no-cache libpq libpq-dev libsodium libsodium-dev linux-headers && \
+RUN apk upgrade --no-cache && \
+    apk add --no-cache libpq libpq-dev libsodium libsodium-dev linux-headers && \
     docker-php-ext-configure pgsql -with-pgsql=/usr/local/pgsql && \
     docker-php-ext-install pgsql pdo pdo_pgsql sodium pcntl sockets && \
     apk del libpq-dev libsodium-dev linux-headers
